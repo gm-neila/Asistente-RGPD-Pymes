@@ -1,0 +1,158 @@
+{% extends "base.html" %}
+
+{% block title %}Generar Documento - Asistente RGPD{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <h1 class="section-title">Generación de Documentos RGPD</h1>
+        
+        {% if not company %}
+        <div class="alert alert-warning">
+            <i class="fas fa-exclamation-triangle me-2"></i>
+            No ha configurado el perfil de su empresa. 
+            <a href="{{ url_for('main.company_profile') }}" class="alert-link">Configure su empresa primero</a> para poder generar documentos personalizados.
+        </div>
+        {% else %}
+        <p class="lead">Seleccione el tipo de documento RGPD que desea generar para <strong>{{ company.name }}</strong>.</p>
+        
+        <div class="row mt-4">
+            <div class="col-md-4 mb-4">
+                <div class="card h-100">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="fas fa-file-alt me-2"></i>Política de Privacidad</h5>
+                    </div>
+                    <div class="card-body">
+                        <p>Documento esencial que detalla cómo su empresa recopila, usa y protege los datos personales. Debe incluirse en su sitio web y aplicaciones.</p>
+                        <ul class="list-unstyled mt-3">
+                            <li><i class="fas fa-check-circle text-success me-2"></i>Personalizado para su empresa</li>
+                            <li><i class="fas fa-check-circle text-success me-2"></i>Incluye todas las secciones legales obligatorias</li>
+                            <li><i class="fas fa-check-circle text-success me-2"></i>Cumple con el RGPD</li>
+                        </ul>
+                    </div>
+                    <div class="card-footer bg-white">
+                        <form action="{{ url_for('main.generate_document') }}" method="post" class="d-grid">
+                            <input type="hidden" name="document_type" value="privacy_policy">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-magic me-2"></i>Generar
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4 mb-4">
+                <div class="card h-100">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="fas fa-clipboard-check me-2"></i>Cláusula de Consentimiento</h5>
+                    </div>
+                    <div class="card-body">
+                        <p>Texto legal para obtener el consentimiento explícito de los usuarios para el tratamiento de sus datos personales.</p>
+                        
+                        <div class="form-group mt-3">
+                            <label for="purpose" class="form-label">Seleccione finalidad:</label>
+                            <select class="form-select" id="purpose" name="purpose" form="consent-form">
+                                <option value="contact_form">Formulario de contacto</option>
+                                <option value="newsletter">Suscripción a newsletter</option>
+                                <option value="marketing">Marketing y comunicaciones</option>
+                                <option value="cookies">Cookies no esenciales</option>
+                                <option value="third_party">Cesión a terceros</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="card-footer bg-white">
+                        <form action="{{ url_for('main.generate_document') }}" method="post" class="d-grid" id="consent-form">
+                            <input type="hidden" name="document_type" value="consent_clause">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-magic me-2"></i>Generar
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4 mb-4">
+                <div class="card h-100">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="fas fa-clipboard-list me-2"></i>Registro de Actividades</h5>
+                    </div>
+                    <div class="card-body">
+                        <p>Documento obligatorio según el Art. 30 del RGPD que registra todas las actividades de tratamiento de datos que realiza su empresa.</p>
+                        <ul class="list-unstyled mt-3">
+                            <li><i class="fas fa-check-circle text-success me-2"></i>Registro completo basado en sus finalidades</li>
+                            <li><i class="fas fa-check-circle text-success me-2"></i>Estructura en formato tabular</li>
+                            <li><i class="fas fa-check-circle text-success me-2"></i>Incluye medidas de seguridad</li>
+                        </ul>
+                    </div>
+                    <div class="card-footer bg-white">
+                        <form action="{{ url_for('main.generate_document') }}" method="post" class="d-grid">
+                            <input type="hidden" name="document_type" value="processing_register">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-magic me-2"></i>Generar
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card mt-4">
+            <div class="card-header bg-light">
+                <h5 class="mb-0"><i class="fas fa-info-circle me-2"></i>Información importante</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h6><i class="fas fa-cogs me-2 text-secondary"></i>Proceso de generación</h6>
+                        <p>Los documentos se generan mediante inteligencia artificial, utilizando los datos de su empresa para personalizarlos adecuadamente.</p>
+                    </div>
+                    <div class="col-md-6">
+                        <h6><i class="fas fa-download me-2 text-secondary"></i>Exportación</h6>
+                        <p>Una vez generado, podrá visualizar el documento y exportarlo en diferentes formatos (Markdown, HTML).</p>
+                    </div>
+                </div>
+                
+                <div class="alert alert-info mt-3">
+                    <i class="fas fa-gavel me-2"></i>
+                    <strong>Aviso legal:</strong> Aunque estos documentos se generan siguiendo las directrices del RGPD, le recomendamos que consulte con un abogado especializado en protección de datos para verificar que se adaptan a las necesidades específicas de su empresa.
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+{% if company %}
+<div class="modal fade" id="loadingModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-body text-center p-5">
+                <div class="spinner-border text-primary mb-4" style="width: 3rem; height: 3rem;" role="status">
+                    <span class="visually-hidden">Cargando...</span>
+                </div>
+                <h4>Generando documento...</h4>
+                <p class="text-muted mb-0">Este proceso puede tardar unos momentos. Por favor, espere.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+{% endblock %}
+
+{% block extra_scripts %}
+{% if company %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Mostrar modal de carga cuando se envía cualquier formulario de generación
+    const forms = document.querySelectorAll('form[action="{{ url_for('main.generate_document') }}"]');
+    
+    forms.forEach(form => {
+        form.addEventListener('submit', function() {
+            const loadingModal = new bootstrap.Modal(document.getElementById('loadingModal'));
+            loadingModal.show();
+        });
+    });
+});
+</script>
+{% endif %}
+{% endblock %}

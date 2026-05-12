@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Error - Asistente RGPD{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header bg-danger text-white">
+                <h2 class="mb-0">Error</h2>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-danger">
+                    <p>{{ error }}</p>
+                </div>
+                <div class="mt-4">
+                    <a href="{{ request.referrer or url_for('main.index') }}" class="btn btn-primary">Volver</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

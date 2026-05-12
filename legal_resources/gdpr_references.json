@@ -1,0 +1,31 @@
+{
+  "privacy_policy": {
+    "responsable": [
+      "Según el artículo 4.7 del RGPD, el 'responsable del tratamiento' es la persona física o jurídica, autoridad pública, servicio u otro organismo que, solo o junto con otros, determine los fines y medios del tratamiento."
+    ],
+    "legitimacion": [
+      "De acuerdo con el artículo 6.1 del RGPD, el tratamiento solo será lícito si se cumple al menos una de las siguientes condiciones: a) consentimiento, b) ejecución de un contrato, c) obligación legal, d) intereses vitales, e) interés público, o f) interés legítimo.",
+      "La base jurídica para el tratamiento de datos especiales, según el artículo 9.2 del RGPD, requiere condiciones adicionales como el consentimiento explícito o el cumplimiento de obligaciones en el ámbito laboral, entre otras."
+    ],
+    "derechos": [
+      "Los derechos de acceso, rectificación, supresión, oposición, portabilidad, olvido y limitación están recogidos en los artículos 15 a 22 del RGPD, garantizando el control efectivo sobre los datos personales."
+    ],
+    "conservacion": [
+      "El artículo 5.1.e) del RGPD establece que los datos personales deben ser mantenidos de forma que se permita la identificación de los interesados durante no más tiempo del necesario para los fines del tratamiento."
+    ],
+    "seguridad": [
+      "Conforme al artículo 32 del RGPD, el responsable y el encargado del tratamiento deben aplicar medidas técnicas y organizativas apropiadas para garantizar un nivel de seguridad adecuado al riesgo."
+    ],
+    "transferencias": [
+      "Las transferencias internacionales de datos se rigen por lo dispuesto en los artículos 44 a 50 del RGPD, que establecen las garantías adecuadas y los mecanismos de certificación necesarios."
+    ]
+  },
+  "processing_register": {
+    "general": [
+      "El Registro de Actividades de Tratamiento es obligatorio para organizaciones con más de 250 empleados, o para aquellas que realicen tratamientos que puedan entrañar riesgos para los derechos y libertades de los interesados, no sean ocasionales, o incluyan categorías especiales de datos, según establece el artículo 30 del RGPD."
+    ],
+    "content": [
+      "Según el artículo 30.1 del RGPD, el registro de actividades debe contener: identidad del responsable, fines del tratamiento, categorías de interesados y datos, destinatarios, transferencias internacionales, plazos de supresión y medidas de seguridad."
+    ]
+  }
+}

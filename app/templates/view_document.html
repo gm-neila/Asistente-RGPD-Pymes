@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+
+{% block title %}{{ document.type|title }} - Asistente RGPD{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-8">
+        <h1 class="section-title">
+            {% if document.type == 'privacy_policy' %}
+                Política de Privacidad
+            {% elif document.type == 'consent_clause' %}
+                Cláusula de Consentimiento
+            {% elif document.type == 'processing_register' %}
+                Registro de Actividades de Tratamiento
+            {% else %}
+                Documento RGPD
+            {% endif %}
+        </h1>
+    </div>
+    <div class="col-md-4 text-md-end">
+        <p class="text-muted mb-0">
+            <i class="fas fa-calendar-alt me-1"></i> Generado el: {{ document.created_at }}
+        </p>
+    </div>
+</div>
+
+<div class="card mb-4">
+    <div class="card-body p-0">
+        <div class="document-content">
+            {{ document.content|safe }}
+        </div>
+    </div>
+</div>
+
+<div class="row mb-5">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-light">
+                <h5 class="mb-0"><i class="fas fa-tools me-2"></i>Opciones de documento</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h6><i class="fas fa-download me-2 text-secondary"></i>Exportar documento</h6>
+                        <div class="btn-group">
+                            <a href="{{ url_for('main.export_document', document_id=document.id, format='html') }}" target="_blank" class="btn btn-outline-primary">
+                                <i class="fas fa-file-code me-2"></i>HTML
+                            </a>
+                            <a href="{{ url_for('main.export_document', document_id=document.id, format='md') }}" target="_blank" class="btn btn-outline-primary">
+                                <i class="fas fa-file-alt me-2"></i>Markdown
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col-md-6 text-md-end">
+                        <h6><i class="fas fa-sync-alt me-2 text-secondary"></i>Otras acciones</h6>
+                        <a href="{{ url_for('main.generate_document') }}" class="btn btn-primary">
+                            <i class="fas fa-plus me-2"></i>Generar otro documento
+                        </a>
+                        <button onclick="window.print()" class="btn btn-outline-secondary ms-2">
+                            <i class="fas fa-print me-2"></i>Imprimir
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="alert alert-info">
+    <div class="d-flex">
+        <div class="me-3">
+            <i class="fas fa-info-circle fa-2x"></i>
+        </div>
+        <div>
+            <h5>Sobre este documento</h5>
+            <p class="mb-0">Este documento ha sido generado automáticamente por IA y se basa en la información proporcionada sobre su empresa. Le recomendamos revisar cuidadosamente el contenido antes de utilizarlo y considerar la posibilidad de consultar con un abogado especializado en protección de datos para adaptarlo a las necesidades específicas de su negocio.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_styles %}
+<style>
+    @media print {
+        .navbar, .footer, .card-header, .btn, .alert {
+            display: none !important;
+        }
+        
+        .card {
+            border: none !important;
+            box-shadow: none !important;
+        }
+        
+        .document-content {
+            font-size: 12pt;
+            color: #000 !important;
+            padding: 0 !important;
+        }
+        
+        body {
+            padding: 0;
+            margin: 0;
+        }
+    }
+</style>
+{% endblock %}

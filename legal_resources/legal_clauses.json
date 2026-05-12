@@ -1,0 +1,33 @@
+{
+  "privacy_policy": {
+    "responsable": [
+      "En caso de que se produzca una fusión, adquisición o reestructuración corporativa, sus datos podrían ser transferidos como parte de esa transacción. Le notificaremos si su información pasa a estar sujeta a una política de privacidad diferente."
+    ],
+    "datos": [
+      "Le informamos que la negativa a suministrar los datos solicitados, cuando estos sean necesarios para la prestación del servicio, impedirá que {company} pueda prestarle el servicio solicitado. Asimismo, el suministro de información falsa o inexacta podría ocasionar perjuicios para el interesado o terceros."
+    ],
+    "derechos": [
+      "El ejercicio de estos derechos es personal, por lo que únicamente el propio interesado, acreditando su identidad, podrá ejercerlos. No obstante, también podrán ser ejercidos por una persona autorizada como representante legal del interesado, acreditándose debidamente dicha representación."
+    ],
+    "seguridad": [
+      "En caso de producirse una brecha de seguridad que pueda suponer un riesgo para sus derechos y libertades, {company} notificará tal circunstancia a la autoridad de control competente y, si fuera necesario, le informará de ello como interesado, todo ello de conformidad con los artículos 33 y 34 del RGPD."
+    ],
+    "transferencias": [
+      "Para el caso de transferencias internacionales basadas en el consentimiento explícito del interesado, se informa expresamente que, al prestar dicho consentimiento, el interesado asume el riesgo potencialmente existente para la protección de sus datos derivado de la ausencia de una decisión de adecuación respecto del tercer país y de garantías adecuadas."
+    ],
+    "conservacion": [
+      "Durante el período de bloqueo, sus datos permanecerán a disposición exclusiva de jueces y tribunales, el Ministerio Fiscal o las Administraciones competentes, para la exigencia de posibles responsabilidades derivadas del tratamiento. Transcurrido dicho período, se procederá a la destrucción o anonimización irreversible de los datos."
+    ]
+  },
+  "consent": {
+    "basic": [
+      "□ **Acepto** que {company} trate mis datos personales para {purpose}.\n\nEntiendo que puedo retirar este permiso cuando quiera escribiendo a {email}.\n\nMás información en la [Política de Privacidad](#)."
+    ],
+    "standard": [
+      "**CLÁUSULA DE CONSENTIMIENTO PARA {purpose_title}**\n\nDe conformidad con lo establecido en el Reglamento General de Protección de Datos, le informamos que los datos que nos facilita serán tratados por {company} como Responsable del Tratamiento, con la finalidad de {purpose}.\n\nLa base legal para el tratamiento de sus datos es su consentimiento expreso. Sus datos se conservarán mientras mantenga la relación con nosotros o retire su consentimiento.\n\nLe informamos que sus datos no serán cedidos a terceros salvo obligación legal.\n\nPuede ejercer sus derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad contactando con {email}.\n\n{introduction}\n\n□ **CONSIENTO** el tratamiento de mis datos personales para la finalidad de {purpose}.\n\n{footer}\n\nPara más información consulte nuestra [Política de Privacidad](#)."
+    ],
+    "advanced": [
+      "**CLÁUSULA DE CONSENTIMIENTO INFORMADO**\n**{purpose_title}**\n\n**Responsable del Tratamiento**: {company}, con domicilio en Calle Principal 123, 28001 Madrid, y dirección de correo electrónico {email}.\n\n**Finalidad del Tratamiento**: Los datos personales que nos facilita ({data_types}) serán tratados con la finalidad específica de {purpose}. No se elaborarán perfiles ni se tomarán decisiones automatizadas en base a la información facilitada.\n\n**Base Jurídica**: El tratamiento se basa en el consentimiento explícito que usted nos otorga mediante la marcación de la casilla correspondiente, de conformidad con el artículo 6.1.a) del Reglamento General de Protección de Datos.\n\n**Plazo de Conservación**: Sus datos serán conservados durante el tiempo necesario para cumplir con la finalidad para la que fueron recabados y {conservation_period}, o hasta que usted solicite su supresión o retire su consentimiento.\n\n**Destinatarios**: Sus datos personales no serán comunicados a terceros, salvo obligación legal o cuando sea estrictamente necesario para la prestación del servicio solicitado, en cuyo caso se realizará con las garantías adecuadas.\n\n**Transferencias Internacionales**: No está prevista la realización de transferencias internacionales de sus datos personales.\n\n**Derechos**: Puede ejercer sus derechos de acceso, rectificación, supresión, oposición, limitación del tratamiento, portabilidad de los datos y a no ser objeto de decisiones individuales automatizadas, mediante escrito dirigido a {email}, adjuntando copia de su documento de identidad.\n\n**Reclamaciones**: Puede presentar una reclamación ante la Agencia Española de Protección de Datos (www.aepd.es) si considera que el tratamiento no se ajusta a la normativa vigente.\n\n{introduction}\n\n□ **OTORGO MI CONSENTIMIENTO EXPRESO E INEQUÍVOCO** para el tratamiento de mis datos personales con la finalidad específica de {purpose}, en los términos anteriormente descritos.\n\n{footer}\n\nNombre y apellidos: ________________________\nFecha: __/__/{current_year}\nFirma: ________________________\n\nPuede consultar información adicional y detallada sobre Protección de Datos en nuestra [Política de Privacidad](#)."
+    ]
+  }
+}

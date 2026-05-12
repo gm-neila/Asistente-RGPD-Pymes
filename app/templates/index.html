@@ -1,0 +1,165 @@
+{% extends "base.html" %}
+
+{% block title %}Asistente RGPD para PYMES{% endblock %}
+
+{% block content %}
+<div class="row align-items-center mb-5">
+    <div class="col-lg-6 fade-in">
+        <h1 class="display-4 fw-bold mb-4">Simplifica el cumplimiento del RGPD para tu empresa</h1>
+        <p class="lead mb-4">Con nuestro asistente inteligente, genera documentación legal completa y adaptada a tu negocio en cuestión de minutos.</p>
+        <div class="d-grid gap-2 d-md-flex justify-content-md-start">
+            <a href="{{ url_for('main.company_profile') }}" class="btn btn-primary btn-lg px-4 me-md-2">
+                <i class="fas fa-rocket me-2"></i>Comenzar ahora
+            </a>
+            <a href="#caracteristicas" class="btn btn-outline-primary btn-lg px-4">
+                <i class="fas fa-info-circle me-2"></i>Más información
+            </a>
+        </div>
+    </div>
+    <div class="col-lg-6 mt-5 mt-lg-0 text-center fade-in">
+        <img src="https://cdn.pixabay.com/photo/2020/05/18/16/17/social-media-5187243_960_720.png" alt="RGPD Protección de datos" class="img-fluid rounded shadow" style="max-height: 400px;">
+    </div>
+</div>
+
+<div class="row my-5" id="caracteristicas">
+    <div class="col-12 text-center mb-4">
+        <h2 class="section-title text-center" style="display: inline-block;">¿Por qué utilizar nuestro asistente?</h2>
+    </div>
+    
+    <div class="col-md-4 mb-4">
+        <div class="card h-100">
+            <div class="card-body text-center">
+                <div class="feature-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h3 class="h4 mb-3">Documentos adaptados</h3>
+                <p class="card-text">Documentación RGPD personalizada según las características específicas de tu empresa y sector.</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4 mb-4">
+        <div class="card h-100">
+            <div class="card-body text-center">
+                <div class="feature-icon">
+                    <i class="fas fa-bolt"></i>
+                </div>
+                <h3 class="h4 mb-3">Generación rápida</h3>
+                <p class="card-text">Obtén documentos legales completos en minutos, sin necesidad de conocimientos jurídicos avanzados.</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4 mb-4">
+        <div class="card h-100">
+            <div class="card-body text-center">
+                <div class="feature-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h3 class="h4 mb-3">Cumplimiento asegurado</h3>
+                <p class="card-text">Todos los documentos cumplen con los requisitos actuales del Reglamento General de Protección de Datos.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row my-5 bg-light p-4 rounded-3">
+    <div class="col-12">
+        <h2 class="section-title">Documentos que puedes generar</h2>
+        
+        <div class="row">
+            <div class="col-md-4 mb-3">
+                <div class="card h-100">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <span>Política de Privacidad</span>
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <div class="card-body">
+                        <p>Documento esencial que detalla cómo tu empresa recopila, utiliza y protege los datos personales de clientes y usuarios.</p>
+                    </div>
+                    <div class="card-footer bg-white">
+                        <a href="{{ url_for('main.generate_document') }}?type=privacy_policy" class="btn btn-sm btn-primary">Generar</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4 mb-3">
+                <div class="card h-100">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <span>Cláusula de Consentimiento</span>
+                        <i class="fas fa-clipboard-check"></i>
+                    </div>
+                    <div class="card-body">
+                        <p>Texto legal para obtener el consentimiento explícito de los usuarios para el tratamiento de sus datos personales.</p>
+                    </div>
+                    <div class="card-footer bg-white">
+                        <a href="{{ url_for('main.generate_document') }}?type=consent_clause" class="btn btn-sm btn-primary">Generar</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4 mb-3">
+                <div class="card h-100">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <span>Registro de Actividades</span>
+                        <i class="fas fa-clipboard-list"></i>
+                    </div>
+                    <div class="card-body">
+                        <p>Documento obligatorio que registra todas las actividades de tratamiento de datos que realiza tu empresa.</p>
+                    </div>
+                    <div class="card-footer bg-white">
+                        <a href="{{ url_for('main.generate_document') }}?type=processing_register" class="btn btn-sm btn-primary">Generar</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row my-5">
+    <div class="col-12 text-center">
+        <h2 class="section-title text-center" style="display: inline-block;">¿Cómo funciona?</h2>
+    </div>
+    
+    <div class="col-md-3 mb-4 text-center">
+        <div class="bg-light rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 80px; height: 80px;">
+            <span class="h3 mb-0 text-primary">1</span>
+        </div>
+        <h4 class="mt-3">Configura tu empresa</h4>
+        <p>Introduce los datos básicos de tu negocio para personalizar los documentos.</p>
+    </div>
+    
+    <div class="col-md-3 mb-4 text-center">
+        <div class="bg-light rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 80px; height: 80px;">
+            <span class="h3 mb-0 text-primary">2</span>
+        </div>
+        <h4 class="mt-3">Elige el documento</h4>
+        <p>Selecciona el tipo de documento RGPD que necesitas generar.</p>
+    </div>
+    
+    <div class="col-md-3 mb-4 text-center">
+        <div class="bg-light rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 80px; height: 80px;">
+            <span class="h3 mb-0 text-primary">3</span>
+        </div>
+        <h4 class="mt-3">Personaliza</h4>
+        <p>Ajusta los parámetros específicos según tus necesidades.</p>
+    </div>
+    
+    <div class="col-md-3 mb-4 text-center">
+        <div class="bg-light rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 80px; height: 80px;">
+            <span class="h3 mb-0 text-primary">4</span>
+        </div>
+        <h4 class="mt-3">Descarga</h4>
+        <p>Obtén tu documento listo para usar en formato PDF o HTML.</p>
+    </div>
+</div>
+
+<div class="row mt-5">
+    <div class="col-12 text-center">
+        <h2 class="mb-4">¿Listo para comenzar?</h2>
+        <a href="{{ url_for('main.company_profile') }}" class="btn btn-primary btn-lg px-5">
+            <i class="fas fa-rocket me-2"></i>Configurar mi empresa
+        </a>
+    </div>
+</div>
+{% endblock %}

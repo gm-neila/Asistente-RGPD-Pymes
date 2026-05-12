@@ -1,0 +1,44 @@
+{
+  "privacy_policy": {
+    "basic": [
+      "En este documento le explicamos cómo {company} recoge y utiliza sus datos personales. Nuestra política de privacidad es clara y transparente para que usted sepa en todo momento qué hacemos con su información.",
+      "Esta política de privacidad explica de manera sencilla cómo {company} trata sus datos personales, con qué finalidades lo hacemos y cuáles son sus derechos."
+    ],
+    "standard": [
+      "En cumplimiento de la normativa vigente en materia de protección de datos personales, {company} le informa sobre cómo recogemos, tratamos y protegemos los datos de carácter personal que nos facilita. Le rogamos lea atentamente esta política de privacidad para entender nuestras prácticas con respecto a sus datos personales.",
+      "La presente Política de Privacidad tiene por objeto informarle sobre el tratamiento que realizamos de sus datos personales y los derechos que le asisten en virtud del Reglamento General de Protección de Datos (RGPD) y la Ley Orgánica de Protección de Datos y Garantía de los Derechos Digitales (LOPDGDD)."
+    ],
+    "advanced": [
+      "El presente documento constituye la Política de Privacidad y Protección de Datos Personales (en adelante, la 'Política de Privacidad') de {company}, entidad del sector {sector}, que regula la recogida y tratamiento de los datos de carácter personal que usted nos facilita en el marco de su relación con nuestra entidad, de conformidad con lo dispuesto en el Reglamento (UE) 2016/679 del Parlamento Europeo y del Consejo, de 27 de abril de 2016, relativo a la protección de las personas físicas en lo que respecta al tratamiento de datos personales y a la libre circulación de estos datos (RGPD) y en la Ley Orgánica 3/2018, de 5 de diciembre, de Protección de Datos Personales y garantía de los derechos digitales (LOPDGDD).",
+      "{company}, como entidad especializada en {activity}, es consciente de la importancia de la privacidad y la protección de datos personales, por lo que ha implementado un sistema de gestión de protección de datos que garantiza el cumplimiento de la legislación vigente en esta materia y asegura el respeto de los derechos fundamentales de los interesados. La presente Política de Privacidad se ha elaborado con arreglo al principio de transparencia y para garantizar la licitud, lealtad y limitación de la finalidad del tratamiento de datos personales."
+    ]
+  },
+  "consent_clause": {
+    "basic": [
+      "Le pedimos permiso para utilizar sus datos. Por favor, lea esta información y marque la casilla si está de acuerdo.",
+      "Necesitamos su consentimiento para tratar sus datos. Lea esta información antes de aceptar."
+    ],
+    "standard": [
+      "De conformidad con lo establecido en la normativa vigente de protección de datos, le solicitamos su consentimiento expreso para el tratamiento de sus datos personales con las finalidades que se detallan a continuación.",
+      "Para poder ofrecerle nuestros servicios, necesitamos contar con su consentimiento para el tratamiento de sus datos personales. A continuación, le informamos sobre las condiciones de dicho tratamiento."
+    ],
+    "advanced": [
+      "En virtud de lo dispuesto en el artículo 6.1.a) del Reglamento (UE) 2016/679 del Parlamento Europeo y del Consejo, de 27 de abril de 2016, relativo a la protección de las personas físicas en lo que respecta al tratamiento de datos personales (RGPD), le solicitamos su consentimiento expreso, libre, específico, informado e inequívoco para el tratamiento de sus datos personales con las finalidades que se especifican a continuación.",
+      "De acuerdo con el principio de licitud establecido en el artículo 5.1.a) del Reglamento General de Protección de Datos (RGPD), y siendo el consentimiento una de las bases jurídicas contempladas en el artículo 6.1.a) del citado Reglamento, le solicitamos su manifestación afirmativa por la cual usted acepta, mediante una clara acción afirmativa, el tratamiento de sus datos personales para las finalidades específicas descritas en el presente documento."
+    ]
+  },
+  "processing_register": {
+    "basic": [
+      "Este documento recoge todas las actividades en las que {company} utiliza datos personales.",
+      "Registro de las actividades donde {company} trata datos personales, según exige la ley."
+    ],
+    "standard": [
+      "El presente registro de actividades de tratamiento se ha elaborado conforme a lo dispuesto en el artículo 30 del Reglamento General de Protección de Datos y recoge de manera sistemática todas las actividades de tratamiento de datos realizadas por {company} en su calidad de Responsable del Tratamiento.",
+      "{company} ha elaborado el presente Registro de Actividades de Tratamiento en cumplimiento del artículo 30 del RGPD, donde se documentan todos los tratamientos de datos personales realizados bajo su responsabilidad."
+    ],
+    "advanced": [
+      "El presente Registro de Actividades de Tratamiento ha sido elaborado por {company} en cumplimiento de la obligación establecida en el artículo 30 del Reglamento (UE) 2016/679 del Parlamento Europeo y del Consejo, de 27 de abril de 2016, relativo a la protección de las personas físicas en lo que respecta al tratamiento de datos personales y a la libre circulación de estos datos (RGPD), y constituye un instrumento fundamental en la aplicación del principio de responsabilidad proactiva y en la demostración del cumplimiento de la normativa de protección de datos.",
+      "De conformidad con lo dispuesto en el artículo 30 del Reglamento General de Protección de Datos (RGPD) y en el artículo 31 de la Ley Orgánica 3/2018, de 5 de diciembre, de Protección de Datos Personales y garantía de los derechos digitales (LOPDGDD), {company}, en su calidad de Responsable del Tratamiento, ha procedido a elaborar el presente Registro de Actividades de Tratamiento en el que se documenta, de manera exhaustiva y actualizada, toda la información relativa a las operaciones de tratamiento de datos personales efectuadas bajo su responsabilidad."
+    ]
+  }
+}

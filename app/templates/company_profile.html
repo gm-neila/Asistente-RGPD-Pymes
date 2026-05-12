@@ -1,0 +1,578 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>Perfil de Empresa</h2>
+    <p class="lead">Complete la información de su empresa para generar documentos RGPD personalizados</p>
+    
+    <form method="POST" class="needs-validation" novalidate>
+        <!-- Datos básicos -->
+        <div class="card mb-4">
+            <div class="card-header bg-primary text-white">
+                <h4>Información Básica de la Empresa</h4>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="name">Nombre Comercial</label>
+                        <input type="text" class="form-control" id="name" name="name" value="{{ company.name if company else '' }}" required>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="legal_name">Razón Social Completa</label>
+                        <input type="text" class="form-control" id="legal_name" name="legal_name" value="{{ company.legal_name if company else '' }}" required>
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <label for="tax_id">NIF/CIF</label>
+                        <input type="text" class="form-control" id="tax_id" name="tax_id" value="{{ company.tax_id if company else '' }}" required>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label for="legal_form">Forma Jurídica</label>
+                        <select class="form-control" id="legal_form" name="legal_form" required>
+                            <option value="">Seleccione...</option>
+                            {% for form in legal_forms %}
+                                <option value="{{ form.name }}" {% if company and company.legal_form == form.name %}selected{% endif %}>{{ form.value }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label for="employees_count">Número de Empleados</label>
+                        <input type="number" class="form-control" id="employees_count" name="employees_count" value="{{ company.employees_count if company else '' }}">
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Contacto y ubicación -->
+        <div class="card mb-4">
+            <div class="card-header bg-primary text-white">
+                <h4>Contacto y Ubicación</h4>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-12 mb-3">
+                        <label for="address">Dirección Completa</label>
+                        <input type="text" class="form-control" id="address" name="address" value="{{ company.address if company else '' }}" required>
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-3 mb-3">
+                        <label for="postal_code">Código Postal</label>
+                        <input type="text" class="form-control" id="postal_code" name="postal_code" value="{{ company.postal_code if company else '' }}" required>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <label for="city">Localidad</label>
+                        <input type="text" class="form-control" id="city" name="city" value="{{ company.city if company else '' }}" required>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <label for="province">Provincia</label>
+                        <input type="text" class="form-control" id="province" name="province" value="{{ company.province if company else '' }}" required>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <label for="country">País</label>
+                        <input type="text" class="form-control" id="country" name="country" value="{{ company.country if company else 'España' }}" required>
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <label for="email">Email Corporativo</label>
+                        <input type="email" class="form-control" id="email" name="email" value="{{ company.email if company else '' }}" required>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label for="phone">Teléfono</label>
+                        <input type="tel" class="form-control" id="phone" name="phone" value="{{ company.phone if company else '' }}" required>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label for="website">Sitio Web (opcional)</label>
+                        <input type="url" class="form-control" id="website" name="website" value="{{ company.website if company else '' }}">
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Actividad empresarial -->
+        <div class="card mb-4">
+            <div class="card-header bg-primary text-white">
+                <h4>Actividad Empresarial</h4>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="sector">Sector</label>
+                        <input type="text" class="form-control" id="sector" name="sector" value="{{ company.sector if company else '' }}" required>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="cnae_code">Código CNAE (opcional)</label>
+                        <input type="text" class="form-control" id="cnae_code" name="cnae_code" value="{{ company.cnae_code if company else '' }}">
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-12 mb-3">
+                        <label for="activity">Descripción de Actividad Principal</label>
+                        <textarea class="form-control" id="activity" name="activity" rows="3" required>{{ company.activity if company else '' }}</textarea>
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-12 mb-3">
+                        <label for="sector_regulations">Normativas Sectoriales Aplicables (opcional)</label>
+                        <select class="form-control" id="sector_regulations" name="sector_regulations" multiple>
+                            <option value="LSSI" {% if company and 'LSSI' in company.sector_regulations %}selected{% endif %}>Ley de Servicios de la Sociedad de la Información (LSSI)</option>
+                            <option value="LOPD-GDD" {% if company and 'LOPD-GDD' in company.sector_regulations %}selected{% endif %}>Ley Orgánica de Protección de Datos y GDD</option>
+                            <!-- Añadir más normativas según sectores -->
+                        </select>
+                        <small class="form-text text-muted">Mantenga pulsada la tecla Ctrl para seleccionar varias opciones</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Datos RGPD -->
+        <div class="card mb-4">
+            <div class="card-header bg-primary text-white">
+                <h4>Información RGPD</h4>
+            </div>
+            <div class="card-body">
+                <h5>Categorías de Datos Tratados</h5>
+                <div class="row mb-4">
+                    <div class="col-md-12">
+                        {% for category in data_categories %}
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="data_categories" value="{{ category.name }}" id="category_{{ category.name }}" 
+                                {% if company and category.name in company.data_categories|map(attribute='name')|list %}checked{% endif %}>
+                            <label class="form-check-label" for="category_{{ category.name }}">
+                                {{ category.value }}
+                            </label>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                
+                <h5>Delegado de Protección de Datos (DPO)</h5>
+                <div class="row mb-4">
+                    <div class="col-md-12">
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="checkbox" name="has_dpo" id="has_dpo" value="True" 
+                                {% if company and company.has_dpo %}checked{% endif %}>
+                            <label class="form-check-label" for="has_dpo">
+                                La empresa tiene designado un Delegado de Protección de Datos
+                            </label>
+                        </div>
+                        
+                        <div id="dpo_info_container" class="mt-3" style="display: {% if company and company.has_dpo %}block{% else %}none{% endif %};">
+                            <div class="row">
+                                <div class="col-md-4 mb-3">
+                                    <label for="dpo_name">Nombre del DPO</label>
+                                    <input type="text" class="form-control" id="dpo_name" name="dpo_info.name" value="{{ company.dpo_info.name if company and company.dpo_info else '' }}">
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <label for="dpo_email">Email del DPO</label>
+                                    <input type="email" class="form-control" id="dpo_email" name="dpo_info.email" value="{{ company.dpo_info.email if company and company.dpo_info else '' }}">
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <label for="dpo_phone">Teléfono del DPO</label>
+                                    <input type="tel" class="form-control" id="dpo_phone" name="dpo_info.phone" value="{{ company.dpo_info.phone if company and company.dpo_info else '' }}">
+                                </div>
+                            </div>
+                            
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" name="dpo_info.external" id="dpo_external" value="True" 
+                                    {% if company and company.dpo_info and company.dpo_info.external %}checked{% endif %}>
+                                <label class="form-check-label" for="dpo_external">
+                                    El DPO es externo (no forma parte de la plantilla de la empresa)
+                                </label>
+                            </div>
+                            
+                            <div id="dpo_company_container" class="mt-2" style="display: {% if company and company.dpo_info and company.dpo_info.external %}block{% else %}none{% endif %};">
+                                <div class="row">
+                                    <div class="col-md-12 mb-3">
+                                        <label for="dpo_company">Empresa a la que pertenece el DPO</label>
+                                        <input type="text" class="form-control" id="dpo_company" name="dpo_info.company" value="{{ company.dpo_info.company if company and company.dpo_info else '' }}">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <h5>Transferencias Internacionales de Datos</h5>
+                <div class="row mb-4">
+                    <div class="col-md-12">
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="checkbox" name="international_transfers" id="international_transfers" value="True" 
+                                {% if company and company.international_transfers %}checked{% endif %}>
+                            <label class="form-check-label" for="international_transfers">
+                                La empresa realiza transferencias internacionales de datos
+                            </label>
+                        </div>
+                        
+                        <div id="transfers_container" class="mt-3" style="display: {% if company and company.international_transfers %}block{% else %}none{% endif %};">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="transfer_countries">Países destino</label>
+                                    <select class="form-control" id="transfer_countries" name="transfer_countries" multiple>
+                                        <option value="US" {% if company and 'US' in company.transfer_countries %}selected{% endif %}>Estados Unidos</option>
+                                        <option value="UK" {% if company and 'UK' in company.transfer_countries %}selected{% endif %}>Reino Unido</option>
+                                        <!-- Añadir más países -->
+                                    </select>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="transfer_safeguards">Garantías aplicadas</label>
+                                    <select class="form-control" id="transfer_safeguards" name="transfer_safeguards">
+                                        <option value="">Seleccione...</option>
+                                        <option value="scc" {% if company and company.transfer_safeguards == 'scc' %}selected{% endif %}>Cláusulas Contractuales Tipo</option>
+                                        <option value="bcr" {% if company and company.transfer_safeguards == 'bcr' %}selected{% endif %}>Normas Corporativas Vinculantes</option>
+                                        <option value="adequacy" {% if company and company.transfer_safeguards == 'adequacy' %}selected{% endif %}>Decisión de Adecuación</option>
+                                        <option value="consent" {% if company and company.transfer_safeguards == 'consent' %}selected{% endif %}>Consentimiento Explícito</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <h5>Finalidades del Tratamiento</h5>
+                <div id="purposes_container">
+                    {% if company and company.purposes %}
+                        {% for purpose in company.purposes %}
+                            <div class="purpose-item card mb-3">
+                                <div class="card-body">
+                                    <button type="button" class="btn btn-sm btn-danger float-right remove-purpose">Eliminar</button>
+                                    <div class="row">
+                                        <div class="col-md-12 mb-3">
+                                            <label>Descripción de la Finalidad</label>
+                                            <input type="text" class="form-control" name="purposes[{{ loop.index0 }}].description" value="{{ purpose.description }}" required>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <label>Base Legal</label>
+                                            <select class="form-control" name="purposes[{{ loop.index0 }}].legal_basis" required>
+                                                {% for basis in legal_bases %}
+                                                    <option value="{{ basis.name }}" {% if purpose.legal_basis == basis.name %}selected{% endif %}>{{ basis.value }}</option>
+                                                {% endfor %}
+                                            </select>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label>Período de Conservación</label>
+                                            <input type="text" class="form-control" name="purposes[{{ loop.index0 }}].retention_period" value="{{ purpose.retention_period }}">
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-12 mb-3">
+                                            <label>Destinatarios</label>
+                                            <select class="form-control" name="purposes[{{ loop.index0 }}].recipients" multiple>
+                                                <option value="administraciones" {% if 'administraciones' in purpose.recipients %}selected{% endif %}>Administraciones Públicas</option>
+                                                <option value="entidades_financieras" {% if 'entidades_financieras' in purpose.recipients %}selected{% endif %}>Entidades Financieras</option>
+                                                <option value="proveedores" {% if 'proveedores' in purpose.recipients %}selected{% endif %}>Proveedores de Servicios</option>
+                                                <option value="empresas_grupo" {% if 'empresas_grupo' in purpose.recipients %}selected{% endif %}>Empresas del Grupo</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    {% else %}
+                        <div class="purpose-item card mb-3">
+                            <div class="card-body">
+                                <button type="button" class="btn btn-sm btn-danger float-right remove-purpose">Eliminar</button>
+                                <div class="row">
+                                    <div class="col-md-12 mb-3">
+                                        <label>Descripción de la Finalidad</label>
+                                        <input type="text" class="form-control" name="purposes[0].description" required>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label>Base Legal</label>
+                                        <select class="form-control" name="purposes[0].legal_basis" required>
+                                            {% for basis in legal_bases %}
+                                                <option value="{{ basis.name }}">{{ basis.value }}</option>
+                                            {% endfor %}
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label>Período de Conservación</label>
+                                        <input type="text" class="form-control" name="purposes[0].retention_period" 
+                                            value="Mientras dure la relación contractual y las obligaciones legales aplicables">
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-12 mb-3">
+                                        <label>Destinatarios</label>
+                                        <select class="form-control" name="purposes[0].recipients" multiple>
+                                            <option value="administraciones">Administraciones Públicas</option>
+                                            <option value="entidades_financieras">Entidades Financieras</option>
+                                            <option value="proveedores">Proveedores de Servicios</option>
+                                            <option value="empresas_grupo">Empresas del Grupo</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    {% endif %}
+                </div>
+                
+                <button type="button" id="add_purpose" class="btn btn-secondary">Añadir Finalidad</button>
+            </div>
+        </div>
+        
+        <!-- Medidas de seguridad -->
+        <div class="card mb-4">
+            <div class="card-header bg-primary text-white">
+                <h4>Medidas de Seguridad</h4>
+            </div>
+            <div class="card-body">
+                <div id="security_measures_container">
+                    {% if company and company.security_measures %}
+                        {% for measure in company.security_measures %}
+                            <div class="security-measure-item card mb-3">
+                                <div class="card-body">
+                                    <button type="button" class="btn btn-sm btn-danger float-right remove-security-measure">Eliminar</button>
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <label>Nombre de la Medida</label>
+                                            <input type="text" class="form-control" name="security_measures[{{ loop.index0 }}].name" value="{{ measure.name }}" required>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label>Categoría</label>
+                                            <select class="form-control" name="security_measures[{{ loop.index0 }}].category" required>
+                                                <option value="técnica" {% if measure.category == 'técnica' %}selected{% endif %}>Técnica</option>
+                                                <option value="organizativa" {% if measure.category == 'organizativa' %}selected{% endif %}>Organizativa</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-12 mb-3">
+                                            <label>Descripción</label>
+                                            <textarea class="form-control" name="security_measures[{{ loop.index0 }}].description" rows="2">{{ measure.description }}</textarea>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    {% else %}
+                        <div class="security-measure-item card mb-3">
+                            <div class="card-body">
+                                <button type="button" class="btn btn-sm btn-danger float-right remove-security-measure">Eliminar</button>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label>Nombre de la Medida</label>
+                                        <input type="text" class="form-control" name="security_measures[0].name" required>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label>Categoría</label>
+                                        <select class="form-control" name="security_measures[0].category" required>
+                                            <option value="técnica">Técnica</option>
+                                            <option value="organizativa">Organizativa</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-12 mb-3">
+                                        <label>Descripción</label>
+                                        <textarea class="form-control" name="security_measures[0].description" rows="2"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    {% endif %}
+                </div>
+                
+                <button type="button" id="add_security_measure" class="btn btn-secondary">Añadir Medida de Seguridad</button>
+            </div>
+        </div>
+        
+        <!-- Botones de acción -->
+        <div class="form-group text-center mt-4">
+            <button type="submit" class="btn btn-primary btn-lg">Guardar Perfil de Empresa</button>
+            <a href="{{ url_for('main.index') }}" class="btn btn-secondary btn-lg ml-2">Cancelar</a>
+        </div>
+    </form>
+</div>
+
+<script>
+    // Script para manejar la adición/eliminación dinámica de elementos
+    document.addEventListener('DOMContentLoaded', function() {
+        // Mostrar/ocultar sección DPO
+        const hasDpoCheckbox = document.getElementById('has_dpo');
+        const dpoInfoContainer = document.getElementById('dpo_info_container');
+        
+        hasDpoCheckbox.addEventListener('change', function() {
+            dpoInfoContainer.style.display = this.checked ? 'block' : 'none';
+        });
+        
+        // Mostrar/ocultar sección DPO externo
+        const dpoExternalCheckbox = document.getElementById('dpo_external');
+        const dpoCompanyContainer = document.getElementById('dpo_company_container');
+        
+        dpoExternalCheckbox.addEventListener('change', function() {
+            dpoCompanyContainer.style.display = this.checked ? 'block' : 'none';
+        });
+        
+        // Mostrar/ocultar sección transferencias internacionales
+        const transfersCheckbox = document.getElementById('international_transfers');
+        const transfersContainer = document.getElementById('transfers_container');
+        
+        transfersCheckbox.addEventListener('change', function() {
+            transfersContainer.style.display = this.checked ? 'block' : 'none';
+        });
+        
+        // Añadir finalidad
+        const purposesContainer = document.getElementById('purposes_container');
+        const addPurposeButton = document.getElementById('add_purpose');
+        
+        addPurposeButton.addEventListener('click', function() {
+            const purposeItems = purposesContainer.querySelectorAll('.purpose-item');
+            const newIndex = purposeItems.length;
+            
+            const newPurposeHtml = `
+                <div class="purpose-item card mb-3">
+                    <div class="card-body">
+                        <button type="button" class="btn btn-sm btn-danger float-right remove-purpose">Eliminar</button>
+                        <div class="row">
+                            <div class="col-md-12 mb-3">
+                                <label>Descripción de la Finalidad</label>
+                                <input type="text" class="form-control" name="purposes[${newIndex}].description" required>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label>Base Legal</label>
+                                <select class="form-control" name="purposes[${newIndex}].legal_basis" required>
+                                    {% for basis in legal_bases %}
+                                        <option value="{{ basis.name }}">{{ basis.value }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label>Período de Conservación</label>
+                                <input type="text" class="form-control" name="purposes[${newIndex}].retention_period" 
+                                    value="Mientras dure la relación contractual y las obligaciones legales aplicables">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12 mb-3">
+                                <label>Destinatarios</label>
+                                <select class="form-control" name="purposes[${newIndex}].recipients" multiple>
+                                    <option value="administraciones">Administraciones Públicas</option>
+                                    <option value="entidades_financieras">Entidades Financieras</option>
+                                    <option value="proveedores">Proveedores de Servicios</option>
+                                    <option value="empresas_grupo">Empresas del Grupo</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            const tempDiv = document.createElement('div');
+            tempDiv.innerHTML = newPurposeHtml;
+            purposesContainer.appendChild(tempDiv.firstElementChild);
+            
+            // Añadir evento de eliminación al nuevo elemento
+            attachRemoveEvents();
+        });
+        
+        // Añadir medida de seguridad
+        const securityMeasuresContainer = document.getElementById('security_measures_container');
+        const addSecurityMeasureButton = document.getElementById('add_security_measure');
+        
+        addSecurityMeasureButton.addEventListener('click', function() {
+            const measureItems = securityMeasuresContainer.querySelectorAll('.security-measure-item');
+            const newIndex = measureItems.length;
+            
+            const newMeasureHtml = `
+                <div class="security-measure-item card mb-3">
+                    <div class="card-body">
+                        <button type="button" class="btn btn-sm btn-danger float-right remove-security-measure">Eliminar</button>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label>Nombre de la Medida</label>
+                                <input type="text" class="form-control" name="security_measures[${newIndex}].name" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label>Categoría</label>
+                                <select class="form-control" name="security_measures[${newIndex}].category" required>
+                                    <option value="técnica">Técnica</option>
+                                    <option value="organizativa">Organizativa</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12 mb-3">
+                                <label>Descripción</label>
+                                <textarea class="form-control" name="security_measures[${newIndex}].description" rows="2"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            const tempDiv = document.createElement('div');
+            tempDiv.innerHTML = newMeasureHtml;
+            securityMeasuresContainer.appendChild(tempDiv.firstElementChild);
+            
+            // Añadir evento de eliminación al nuevo elemento
+            attachRemoveEvents();
+        });
+        
+        // Función para adjuntar eventos de eliminación
+        function attachRemoveEvents() {
+            // Eliminar finalidad
+            document.querySelectorAll('.remove-purpose').forEach(button => {
+                button.addEventListener('click', function() {
+                    this.closest('.purpose-item').remove();
+                    // Reindexar los nombres de los campos
+                    reindexPurposes();
+                });
+            });
+            
+            // Eliminar medida de seguridad
+            document.querySelectorAll('.remove-security-measure').forEach(button => {
+                button.addEventListener('click', function() {
+                    this.closest('.security-measure-item').remove();
+                    // Reindexar los nombres de los campos
+                    reindexSecurityMeasures();
+                });
+            });
+        }
+        
+        // Reindexar finalidades
+        function reindexPurposes() {
+            const purposeItems = purposesContainer.querySelectorAll('.purpose-item');
+            purposeItems.forEach((item, index) => {
+                item.querySelectorAll('input, select, textarea').forEach(field => {
+                    const name = field.getAttribute('name');
+                    if (name) {
+                        const newName = name.replace(/purposes\[\d+\]/, `purposes[${index}]`);
+                        field.setAttribute('name', newName);
+                    }
+                });
+            });
+        }
+        
+        // Reindexar medidas de seguridad
+        function reindexSecurityMeasures() {
+            const measureItems = securityMeasuresContainer.querySelectorAll('.security-measure-item');
+            measureItems.forEach((item, index) => {
+                item.querySelectorAll('input, select, textarea').forEach(field => {
+                    const name = field.getAttribute('name');
+                    if (name) {
+                        const newName = name.replace(/security_measures\[\d+\]/, `security_measures[${index}]`);
+                        field.setAttribute('name', newName);
+                    }
+                });
+            });
+        }
+        
+        // Adjuntar eventos iniciales
+        attachRemoveEvents();
+    });
+</script>
+{% endblock %}

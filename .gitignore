@@ -1,0 +1,27 @@
+# Entorno virtual
+venv/
+.venv/
+
+# Variables sensibles
+.env
+
+# Cachés de Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Datos generados por la app
+documents_storage/docs/
+documents_storage/metadata.json
+
+# Archivos locales / instancia
+instance/
+
+# SO / editores
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+test_huggingface.py

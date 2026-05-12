@@ -1,0 +1,33 @@
+{
+  "privacy_policy": {
+    "closing": [
+      "La presente política de privacidad puede ser actualizada en cualquier momento, siendo la versión publicada en este sitio web la que se encuentra en vigor.",
+      "Nos reservamos el derecho de modificar esta política de privacidad en cualquier momento. Cualquier cambio será debidamente publicado en esta página web y, cuando sea necesario, le será comunicado por correo electrónico.",
+      "La presente Política de Privacidad ha sido actualizada por última vez en la fecha indicada al final de este documento. {company} se reserva el derecho de modificar su Política de Privacidad en el supuesto de que exista un cambio en la legislación vigente, doctrinal, jurisprudencial o por criterios propios empresariales. Si se introdujera algún cambio en esta Política, el nuevo texto será publicado en este mismo sitio web, por lo que se recomienda a los interesados que la revisen periódicamente."
+    ]
+  },
+  "consent": {
+    "intro": {
+      "basic": [
+        "Necesitamos su permiso para tratar sus datos personales. Por favor, lea esta información antes de aceptar."
+      ],
+      "standard": [
+        "De acuerdo con la normativa de protección de datos, le solicitamos su consentimiento expreso para tratar sus datos personales."
+      ],
+      "advanced": [
+        "En virtud de lo dispuesto en el artículo 6.1.a) del Reglamento General de Protección de Datos (RGPD), le solicitamos su consentimiento explícito para el tratamiento de sus datos personales."
+      ]
+    },
+    "footer": {
+      "basic": [
+        "Puede retirar su consentimiento en cualquier momento."
+      ],
+      "standard": [
+        "Recuerde que puede retirar su consentimiento en cualquier momento, sin que ello afecte a la licitud del tratamiento basado en el consentimiento previo a su retirada."
+      ],
+      "advanced": [
+        "De conformidad con lo establecido en el artículo 7.3 del RGPD, le informamos que tiene derecho a retirar el presente consentimiento en cualquier momento, sin que ello afecte a la licitud del tratamiento basada en el consentimiento previo a su retirada. Para ello, puede dirigirse a {company} a través de los medios de contacto indicados anteriormente."
+      ]
+    }
+  }
+}
